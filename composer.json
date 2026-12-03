@@ -1,0 +1,26 @@
+{
+  "name": "rubenjisan/jisanutils",
+  "description": "A Pocketmine-MP 5 library for common Pocketmine plugins utils",
+  "type": "library",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "authors": [{ "name": "RubenJisan" }],
+  "require": {
+    "php": "^8.1"
+  },
+  "require-dev": {
+    "axolotl-pm/pocketmine-mp": "^5.51.0",
+    "dktapps/pmforms": "^2.3.0",
+    "sof3/pharynx": "^0.3.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "rubenjisan\\JisanUtils\\": "src/rubenjisan/JisanUtils/"
+    }
+  },
+  "extra": {
+    "virion": {
+      "spec": "3.1",
+      "namespace-root": "rubenjisan\\JisanUtils"
+    }
+  }
+}
