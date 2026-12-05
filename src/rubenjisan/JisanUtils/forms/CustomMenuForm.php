@@ -66,7 +66,7 @@ class CustomMenuForm extends MenuForm
     private function onSubmit(Player $player, int $selectedOption): void
     {
         $entry = $this->entries[$selectedOption] ?? null;
-        if ($entry !== null) {
+        if ($entry && $player->isOnline()) {
             ($entry['action'])($player);
         }
     }
