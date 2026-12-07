@@ -15,7 +15,7 @@ class MessageForm extends ModalForm
     public function __construct(
         Player $player,
         string $title, string $text, 
-        callable $onSubmit, 
+        ?callable $onSubmit = null, 
         ?string $yesButtonText = null, ?string $noButtonText = null, 
         ?callable $onCancel = null
     ) {
@@ -33,7 +33,7 @@ class MessageForm extends ModalForm
             $title, $text, 
             fn(Player $player, bool $choice) => 
                 $choice 
-                    ? $onSubmit($player) 
+                    ? ($onSubmit ? $onSubmit($player) : null)
                     : ($onCancel ? $onCancel($player) : null), 
             $yesButtonText, $noButtonText, 
             $onCancel
