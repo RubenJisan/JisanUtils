@@ -31,10 +31,11 @@ class MessageForm extends ModalForm
         );
         parent::__construct(
             $title, $text, 
-            fn(Player $player, bool $choice) => 
+            function(Player $player, bool $choice) use ($onSubmit, $onCancel) : void{
                 $choice 
                     ? ($onSubmit ? $onSubmit($player) : null)
-                    : ($onCancel ? $onCancel($player) : null), 
+                    : ($onCancel ? $onCancel($player) : null);
+            }, 
             $yesButtonText, $noButtonText, 
             $onCancel
         );
