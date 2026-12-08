@@ -14,9 +14,9 @@ class MessageForm extends ModalForm
      */
     public function __construct(
         Player $player,
-        string $title, string $text, 
-        ?callable $onSubmit = null, 
-        ?string $yesButtonText = null, ?string $noButtonText = null, 
+        string $title, string $text,
+        ?callable $onSubmit = null,
+        ?string $yesButtonText = null, ?string $noButtonText = null,
         ?callable $onCancel = null
     ) {
         if(!$yesButtonText) $yesButtonText = Lang::Message(
@@ -29,15 +29,21 @@ class MessageForm extends ModalForm
             Lang::Code("forms.modal.cancel"),
             "§l§cCancelar"
         );
+        $onClose = 
+            $onCancel
+                ? function(Player $player) use ($onCancel) : void {
+                    $onCancel($player);
+                }
+                : null;
         parent::__construct(
-            $title, $text, 
-            function(Player $player, bool $choice) use ($onSubmit, $onCancel) : void{
-                $choice 
+            $title, $text,
+            function(Player $player, bool $choice) use ($onSubmit, $onCancel) : void {
+                $choice
                     ? ($onSubmit ? $onSubmit($player) : null)
                     : ($onCancel ? $onCancel($player) : null);
-            }, 
-            $yesButtonText, $noButtonText, 
-            $onCancel
+            },
+            $yesButtonText, $noButtonText,
+            $onClose
         );
     }
 }
