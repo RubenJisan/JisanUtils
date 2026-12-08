@@ -13,11 +13,11 @@ use rubenjisan\JisanUtils\JisanUtils;
 class ListForm extends MenuForm
 {
     /**
-     * @param string[]      $items
-     * @param callable|null $onSelect fn(Player $player, string $item): void
-     * @param callable|null $onSearch
-     * @param callable|null $onBack
-     * @param callable|null $onClose
+     * @param (string|MenuOption)[] $items
+     * @param callable|null         $onSelect fn(Player $player, string $item): void
+     * @param callable|null         $onSearch
+     * @param callable|null         $onBack
+     * @param callable|null         $onClose
      */
     public function __construct(
         Player $player,
@@ -29,7 +29,6 @@ class ListForm extends MenuForm
         ?callable $onBack = null,
         ?callable $onClose = null
     ) {
-        $items = array_values($items);
         $options = [];
         if ($onSearch) {
             $options[] = new MenuOption(
@@ -41,8 +40,11 @@ class ListForm extends MenuForm
                 new FormIcon(JisanUtils::getIconPath("search"), FormIcon::IMAGE_TYPE_PATH)
             );
         }
+        $labels = [];
         foreach ($items as $item) {
-            $options[] = new MenuOption((string) $item);
+            $option = $item instanceof MenuOption ? $item : new MenuOption((string) $item);
+            $options[] = $option;
+            $labels[] = $option->getText();
         }
         if ($onBack) {
             $options[] = new MenuOption(
@@ -54,7 +56,7 @@ class ListForm extends MenuForm
                 new FormIcon(JisanUtils::getIconPath("back"), FormIcon::IMAGE_TYPE_PATH)
             );
         }
-        if ($items === []) {
+        if ($labels === []) {
             $content = Lang::Message(
                 $player,
                 Lang::Code("forms.menu.empty"),
@@ -62,11 +64,11 @@ class ListForm extends MenuForm
             );
         }
         $offset = $onSearch ? 1 : 0;
-        $backIndex = $offset + count($items);
+        $backIndex = $offset + count($labels);
         parent::__construct(
             $title, $content ?? "",
             $options,
-            function (Player $player, int $selected) use ($items, $offset, $backIndex, $onSearch, $onSelect, $onBack): void {
+            function (Player $player, int $selected) use ($labels, $offset, $backIndex, $onSearch, $onSelect, $onBack): void {
                 if ($onSearch && $selected === 0) {
                     $onSearch($player);
                     return;
@@ -76,8 +78,8 @@ class ListForm extends MenuForm
                     return;
                 }
                 $index = $selected - $offset;
-                if ($onSelect && isset($items[$index])) {
-                    $onSelect($player, $items[$index]);
+                if ($onSelect && isset($labels[$index])) {
+                    $onSelect($player, $labels[$index]);
                 }
             },
             $onClose
